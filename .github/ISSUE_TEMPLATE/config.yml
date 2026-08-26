@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discord Community
+    url: https://discord.com/invite/FDKpJu5zgT
+    about: Ask questions, request App IDs, and get help from the community on Discord.
+  - name: 🌐 steamtoolsapp.com
+    url: https://steamtoolsapp.com/
+    about: Use the website to search and generate manifest files — no GitHub account needed.

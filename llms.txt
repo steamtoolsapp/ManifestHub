@@ -1,0 +1,49 @@
+# ManifestHub
+
+> Community-maintained Steam manifest file cache that powers the user-facing tool at https://steamtoolsapp.com/. This GitHub repository stores one Git branch per Steam App ID; the website is the front-end that reads from those branches.
+
+## Primary entry point
+
+- [Website](https://steamtoolsapp.com/): free, no-signup manifest & Lua generator for any Steam App ID. Returns a `.lua` and `key.vdf` ready to drop into the SteamTools installation root. Available in 7 languages (en, zh, es, fr, ru, tr, pt-BR).
+
+## How the data flows (important)
+
+The website does **not** read JSON files from this repo. It reads manifest files from per-App-ID Git branches via the GitHub API:
+
+1. **Branch check**: `GET /repos/steamtoolsapp/ManifestHub/branches/{appId}` — confirms the App ID exists.
+2. **File fetch**: `GET raw.githubusercontent.com/steamtoolsapp/ManifestHub/{appId}/{appId}.lua` and `key.vdf` — retrieves the actual manifest files.
+3. **Caching**: Results are cached in Cloudflare D1 (24 h positive / 7 d negative) and in-memory LRU (5 min for built ZIP packages).
+
+## Repository contents
+
+- `~62,000 branches`: one branch per Steam App ID. Each branch contains `<AppID>.lua` and `key.vdf`.
+- `archive/` (deprecated): Legacy `depotkeys.json` (~15 MB) and `appaccesstokens.json` (~178 KB) from the original ManifestHub. **Not consumed by the website.** Kept for preservation only.
+- `og-home.png`: brand image used as the README hero and the repo's social preview.
+- `LICENSE`: MIT, with a data-as-is notice.
+
+## Key numbers
+
+- 62,000+ App ID branches
+- 288,381 entries in the legacy depotkeys.json (39% have empty values — this file is deprecated and not used)
+- 5,090 entries in the legacy appaccesstokens.json (also deprecated)
+- 48 curated popular games featured on the website
+- 7 languages supported: English, 中文, Español, Français, Русский, Türkçe, Português (Brasil)
+
+## Public API (no auth, IP-throttled)
+
+- `GET https://steamtoolsapp.com/api/search?query=<name-or-appid>` — search the Steam catalog.
+- `POST https://steamtoolsapp.com/api/generate` with JSON body `{"appId": "<id>", "branch": "public"}` — generate the manifest + Lua pair.
+- Rate limits: search 1 request / 300 ms / IP; generate 1 request / 1.5 s / IP.
+- [Full API documentation](https://steamtoolsapp.com/faq) (rate limits, response shape, OpenAPI 3.1 spec download).
+
+## Repository links
+
+- [Home](https://github.com/steamtoolsapp/ManifestHub)
+- [README](https://github.com/steamtoolsapp/ManifestHub/blob/main/README.md)
+- [Contributing](https://github.com/steamtoolsapp/ManifestHub/blob/main/CONTRIBUTING.md)
+- [Discord](https://discord.com/invite/FDKpJu5zgT)
+- Maintainer: [SteamToolsApp.com](https://steamtoolsapp.com/)
+
+## Origin
+
+This repository is a preservation mirror of the original ManifestHub database, which was taken down on GitHub. The data, naming, and structure follow what the SteamTools desktop client expects on disk.
