@@ -9,6 +9,7 @@
 [![Official Website](https://img.shields.io/badge/Website-steamtoolsapp.com-00d2ff?style=for-the-badge&logo=google-chrome&logoColor=white)](https://steamtoolsapp.com)
 [![Games Catalog](https://img.shields.io/badge/Catalog-99%2B%20Curated%20Games-10b981?style=for-the-badge&logo=steam)](https://steamtoolsapp.com/games)
 [![Desktop Client](https://img.shields.io/badge/Client-Win%20%7C%20Mac%20%7C%20Linux-8b5cf6?style=for-the-badge&logo=windows)](https://steamtoolsapp.com/download)
+[![Booster](https://img.shields.io/badge/Game_Booster-GearUP_5x_Speed-ff4655?style=for-the-badge&logo=fastlane&logoColor=white)](https://gearup.gg/aff?p=KTeQ719IlU3u)
 [![License](https://img.shields.io/badge/License-MIT-amber?style=for-the-badge)](LICENSE)
 
 <p align="center">
@@ -17,6 +18,10 @@
   <a href="https://steamtoolsapp.com/download">💻 Desktop Client</a> •
   <a href="https://steamtoolsapp.com/how-to-use">📖 Tutorial</a> •
   <a href="https://steamtoolsapp.com/faq">❓ FAQ</a>
+</p>
+
+<p align="center">
+  <b>English</b> • <a href="README_zh.md">简体中文 (含雷神加速器免费福利)</a>
 </p>
 
 </div>
@@ -107,6 +112,16 @@ curl -s -X POST "https://steamtoolsapp.com/api/generate" \
   }
 }
 ```
+
+---
+
+## ⚡ Recommended Network Optimizer (Global Players)
+
+For overseas users experiencing high ping, packet loss, or slow Steam CDN downloads, we recommend **GearUP Booster**:
+- 🚀 **Patented Adaptive Intelligent Routing** — Dynamic multi-path latency reduction directly to Steam CDN & multiplayer game server clusters.
+- 📥 **Accelerated Depot Downloads** — Up to 5x faster manifest binary chunks synchronization.
+- 🎮 **Zero Configuration** — Fully optimized for Windows 10/11, macOS, and handheld gaming.
+- 👉 **[Download GearUP Booster (Free Trial)](https://gearup.gg/aff?p=KTeQ719IlU3u)**
 
 ---
 
